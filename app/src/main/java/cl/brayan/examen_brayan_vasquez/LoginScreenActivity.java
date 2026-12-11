@@ -51,6 +51,12 @@ public class LoginScreenActivity extends AppCompatActivity {
                 auth.signInWithEmailAndPassword(correo, contrasena).addOnCompleteListener(this, task -> {
                     if(task.isSuccessful()) {
                         Toast.makeText(this, "Iniciando sesion...", Toast.LENGTH_SHORT).show();
+
+                        Intent intent = new Intent(LoginScreenActivity.this, HomeScreenActivity.class);
+
+                        intent.setFlags(intent.FLAG_ACTIVITY_NEW_TASK | intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(intent);
+                        finish();
                     }
                     else {
                         Toast.makeText(this, "Error al iniciar sesion.", Toast.LENGTH_SHORT).show();

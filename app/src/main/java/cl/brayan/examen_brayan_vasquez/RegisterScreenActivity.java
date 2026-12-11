@@ -1,5 +1,6 @@
 package cl.brayan.examen_brayan_vasquez;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -57,6 +58,12 @@ public class RegisterScreenActivity extends AppCompatActivity {
                 auth.createUserWithEmailAndPassword(correo, contrasena).addOnCompleteListener(this, task -> {
                     if(task.isSuccessful()) {
                         Toast.makeText(this, "Cuenta creada exitosamente", Toast.LENGTH_SHORT).show();
+
+                        Intent intent = new Intent(RegisterScreenActivity.this, HomeScreenActivity.class);
+
+                        intent.setFlags(intent.FLAG_ACTIVITY_NEW_TASK | intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(intent);
+                        finish();
                     }
                     else {
                         Toast.makeText(this, "Error al crear la cuenta", Toast.LENGTH_SHORT).show();
