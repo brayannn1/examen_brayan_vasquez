@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">examen_brayan_vasquez</string>
+    <string name="title_activity_maps_screen">MapsScreenActivity</string>
 </resources>

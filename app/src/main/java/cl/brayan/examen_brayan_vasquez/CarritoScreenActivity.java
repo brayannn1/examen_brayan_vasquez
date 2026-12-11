@@ -1,5 +1,6 @@
 package cl.brayan.examen_brayan_vasquez;
 
+import android.content.Intent;
 import android.icu.text.UnicodeSetSpanner;
 import android.os.Bundle;
 import android.widget.Button;
@@ -48,6 +49,9 @@ public class CarritoScreenActivity extends AppCompatActivity {
         recyclerViewCarrito.setAdapter(adapter);
 
         btnSiguiente.setOnClickListener(v -> {
+            Intent intent = new Intent(CarritoScreenActivity.this, MapsScreenActivity.class);
+            startActivity(intent);
+
             Toast.makeText(this, "Seleccionar sucursal", Toast.LENGTH_SHORT).show();
         });
 
