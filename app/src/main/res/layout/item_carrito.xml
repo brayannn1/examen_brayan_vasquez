@@ -46,7 +46,7 @@
 
                 <Button
                     android:id="@+id/btnDisminuir"
-                    android:layout_width="45dp"
+                    android:layout_width="60dp"
                     android:layout_height="45dp"
                     android:text="-" />
 
@@ -60,7 +60,7 @@
 
                 <Button
                     android:id="@+id/btnAumentar"
-                    android:layout_width="45dp"
+                    android:layout_width="60dp"
                     android:layout_height="45dp"
                     android:text="+" />
             </LinearLayout>
