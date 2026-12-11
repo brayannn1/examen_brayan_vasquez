@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "309827992972",
+    "project_id": "campofresco-f4256",
+    "storage_bucket": "campofresco-f4256.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:309827992972:android:0e864e74041ed404696aa9",
+        "android_client_info": {
+          "package_name": "cl.brayan.examen_brayan_vasquez"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCh_d2RJJXMPS9cSx0Yb1n2PWfCHm2QS04"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
