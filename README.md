@@ -30,3 +30,30 @@ Coleccion principal: "productos"
 | oferta | boolean |
 | precio | int64 |
 
+## Capturas de pantalla
+
+### Inicio sesion
+![Inicio de sesion](screenshots/inicio_sesion.png)
+
+### Crear cuenta
+![Crear cuenta](screenshots/crear_cuenta.png)
+
+### Productos
+![Productos](screenshots/productos.png)
+
+### Carrito
+![Carrito](screenshots/carrito.png)
+
+### Mapa
+![Mapa](screenshots/mapa.png)
+
+### Sensor
+![Sensor](screenshots/sensor.png)
+
+### Splash
+![Splash](screenshots/splash.png)
+
+
+
+
+
