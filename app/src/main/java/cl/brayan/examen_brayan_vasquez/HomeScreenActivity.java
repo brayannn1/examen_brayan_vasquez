@@ -1,6 +1,8 @@
 package cl.brayan.examen_brayan_vasquez;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Button;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -22,7 +24,11 @@ public class HomeScreenActivity extends AppCompatActivity {
     ProductoAdapter adapter;
     ArrayList<Producto> listaProductos;
 
+    ArrayList<ItemCarrito> carrito;
+
     FirebaseFirestore db;
+
+    Button btnVerCarrito;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,11 +41,21 @@ public class HomeScreenActivity extends AppCompatActivity {
         recyclerViewProductos = findViewById(R.id.recyclerViewProductos);
 
         listaProductos = new ArrayList<>();
+        carrito = new ArrayList<>();
 
         recyclerViewProductos.setLayoutManager(new GridLayoutManager(this, 2));
 
-        adapter = new ProductoAdapter(listaProductos);
+        adapter = new ProductoAdapter(listaProductos, carrito);
         recyclerViewProductos.setAdapter(adapter);
+
+        btnVerCarrito = findViewById(R.id.btnVerCarrito);
+
+        btnVerCarrito.setOnClickListener(v -> {
+            Intent intent = new Intent(HomeScreenActivity.this, CarritoScreenActivity.class);
+
+            intent.putExtra("carrito", carrito);
+            startActivity(intent);
+        });
 
         cargarProductos();
 

@@ -1,6 +1,8 @@
 package cl.brayan.examen_brayan_vasquez;
 
-public class Producto {
+import java.io.Serializable;
+
+public class Producto implements Serializable {
     private String nombre;
     private String categoria;
     private String imagen;

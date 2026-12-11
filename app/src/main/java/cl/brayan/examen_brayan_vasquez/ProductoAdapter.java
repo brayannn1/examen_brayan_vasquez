@@ -3,12 +3,15 @@ package cl.brayan.examen_brayan_vasquez;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
 import android.widget.ImageView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.bumptech.glide.Glide;
@@ -16,8 +19,11 @@ import com.bumptech.glide.Glide;
 public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.ProductoViewHolder> {
     private List<Producto> listaProductos;
 
-    public ProductoAdapter(List<Producto> listaProductos) {
+    private ArrayList<ItemCarrito> carrito;
+
+    public ProductoAdapter(List<Producto> listaProductos, ArrayList<ItemCarrito> carrito) {
         this.listaProductos = listaProductos;
+        this.carrito = carrito;
     }
 
     @NonNull
@@ -43,6 +49,15 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
                 .placeholder(R.drawable.apple)
                 .error(R.drawable.apple)
                 .into(holder.imgProducto);
+
+        holder.btnAgregarProducto.setOnClickListener(v -> {
+            carrito.add(new ItemCarrito(producto));
+
+            holder.btnAgregarProducto.setText("Agregado");
+            holder.btnAgregarProducto.setEnabled(false);
+
+            Toast.makeText(holder.itemView.getContext(), "Producto agregado al carrito", Toast.LENGTH_SHORT).show();
+        });
     }
 
     @Override
@@ -54,6 +69,8 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
         ImageView imgProducto;
         TextView txtNombre, txtCategoria, txtPrecio;
 
+        Button btnAgregarProducto;
+
         public ProductoViewHolder(@NonNull View itemView) {
             super(itemView);
 
@@ -61,6 +78,8 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
             txtNombre = itemView.findViewById(R.id.txtNombreProducto);
             txtCategoria = itemView.findViewById(R.id.txtCategoriaProducto);
             txtPrecio = itemView.findViewById(R.id.txtPrecioProducto);
+
+            btnAgregarProducto = itemView.findViewById(R.id.btnAgregarProducto);
         }
     }
 }
