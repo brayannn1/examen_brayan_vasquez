@@ -28,7 +28,7 @@ public class HomeScreenActivity extends AppCompatActivity {
 
     FirebaseFirestore db;
 
-    Button btnVerCarrito;
+    Button btnVerCarrito, btnVerSensor;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,11 +49,17 @@ public class HomeScreenActivity extends AppCompatActivity {
         recyclerViewProductos.setAdapter(adapter);
 
         btnVerCarrito = findViewById(R.id.btnVerCarrito);
+        btnVerSensor = findViewById(R.id.btnVerSensor);
 
         btnVerCarrito.setOnClickListener(v -> {
             Intent intent = new Intent(HomeScreenActivity.this, CarritoScreenActivity.class);
 
             intent.putExtra("carrito", carrito);
+            startActivity(intent);
+        });
+
+        btnVerSensor.setOnClickListener(v -> {
+            Intent intent = new Intent(HomeScreenActivity.this, SensorScreenActivity.class);
             startActivity(intent);
         });
 
